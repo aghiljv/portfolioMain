@@ -12,9 +12,7 @@ interface TestimonialAuthor {
   [key: string]: unknown
 }
 
-const requestUrl = useRequestURL()
-
-// Helper to resolve string image paths or avatar objects into a clean, absolute URL
+// Resolve string image paths or avatar objects into a clean root-relative or external URL
 const getAvatarSrc = (avatar?: string | { src?: string }): string => {
   if (!avatar) return ''
   const rawSrc = typeof avatar === 'string' ? avatar : avatar.src || ''
@@ -22,8 +20,14 @@ const getAvatarSrc = (avatar?: string | { src?: string }): string => {
   if (rawSrc.startsWith('http://') || rawSrc.startsWith('https://')) {
     return rawSrc
   }
-  const cleanSrc = rawSrc.startsWith('/') ? rawSrc : `/${rawSrc}`
-  return `${requestUrl.origin}${cleanSrc}`
+  return rawSrc.startsWith('/') ? rawSrc : `/${rawSrc}`
+}
+
+const getAvatarAlt = (author?: TestimonialAuthor): string => {
+  if (author?.avatar && typeof author.avatar === 'object' && author.avatar.alt) {
+    return author.avatar.alt
+  }
+  return author?.name || 'Author avatar'
 }
 </script>
 
@@ -56,7 +60,7 @@ const getAvatarSrc = (avatar?: string | { src?: string }): string => {
           <img
             v-if="getAvatarSrc((item.author as TestimonialAuthor)?.avatar)"
             :src="getAvatarSrc((item.author as TestimonialAuthor)?.avatar)"
-            :alt="(item.author as TestimonialAuthor)?.name || 'Author avatar'"
+            :alt="getAvatarAlt(item.author as TestimonialAuthor)"
             class="w-10 h-10 rounded-full object-cover shrink-0"
           >
           <div class="flex flex-col text-left">
