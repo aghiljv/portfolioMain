@@ -8,39 +8,41 @@ const { data: page } = await useAsyncData(routePath.value, () =>
   queryCollection('blog').path(routePath.value).first()
 )
 if (!page.value) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
-const { data: surround } = await useAsyncData(`${routePath.value}-surround`, async () => {
-  const posts = await queryCollection('blog')
-    .select('path', 'title', 'description', 'date')
-    .order('date', 'DESC')
-    .all()
-  const currentIndex = posts.findIndex(post => post.path === routePath.value)
+const { data: surround } = await useAsyncData(`${routePath.value}-surround`, () =>
+  queryCollectionItemSurroundings('blog', routePath.value, {
+    fields: ['description']
+  }).order('date', 'DESC')
+)
 
-  if (currentIndex === -1) {
-    return []
+const resolveOgImage = (image?: string) => {
+  const path = image || '/assets/images/seo/homePageSEO.png'
+  if (path.startsWith('http://') || path.startsWith('https://')) {
+    return path
   }
-
-  return [posts[currentIndex - 1], posts[currentIndex + 1]] as unknown as Array<NonNullable<typeof posts[number]>>
-})
+  return `https://aghiljose.com${path.startsWith('/') ? path : `/${path}`}`
+}
 
 useSeoMeta({
   title: page.value?.seo.title || page.value?.title,
   ogTitle: page.value?.seo.title || page.value?.title,
   description: page.value?.seo.description || page.value?.description,
   ogDescription: page.value?.seo.description || page.value?.description,
-  ogImage: page.value?.image || '/assets/images/seo/homePageSEO.png'
+  ogImage: resolveOgImage(page.value?.image)
 })
 
-const articleLink = computed(() => `${window?.location}`)
+const requestUrl = useRequestURL()
+const articleLink = computed(() => (import.meta.client ? window.location.href : requestUrl.href))
 
-const formatDate = (dateString: string) => {
+const formatDate = (dateString: string | Date) => {
   return new Date(dateString).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'short',
-    day: 'numeric'
+    day: 'numeric',
+    timeZone: 'UTC'
   })
 }
 
-// Custom Prose components mapping to rewrite Markdown image URLs with current origin base URL
+// Custom Prose image component that normalizes paths cleanly across SSR/SSG and client
 const components = {
   img: defineComponent({
     props: {
@@ -55,9 +57,7 @@ const components = {
         if (props.src.startsWith('http://') || props.src.startsWith('https://')) {
           return props.src
         }
-        const origin = typeof window !== 'undefined' ? window.location.origin : ''
-        const cleanSrc = props.src.startsWith('/') ? props.src : `/${props.src}`
-        return `${origin}${cleanSrc}`
+        return props.src.startsWith('/') ? props.src : `/${props.src}`
       })
 
       return () => h('img', {
@@ -65,6 +65,8 @@ const components = {
         alt: props.alt,
         width: props.width,
         height: props.height,
+        loading: 'lazy',
+        decoding: 'async',
         class: 'rounded-lg max-w-full h-auto mx-auto my-4'
       })
     }
@@ -73,9 +75,10 @@ const components = {
 </script>
 
 <template>
-  <UMain class="mt-20 px-2">
-    <UContainer class="relative min-h-screen">
-      <UPage v-if="page">
+  <UPage
+    v-if="page"
+    class="relative min-h-screen pt-12 pb-16"
+  >
         <ULink
           to="/blog"
           class="text-sm flex items-center gap-1"
@@ -145,9 +148,7 @@ const components = {
               @click="copyToClipboard(articleLink, 'Article link copied to clipboard')"
             />
           </div>
-          <UContentSurround :surround />
-        </div>
-      </UPage>
-    </UContainer>
-  </UMain>
+      <UContentSurround :surround />
+    </div>
+  </UPage>
 </template>

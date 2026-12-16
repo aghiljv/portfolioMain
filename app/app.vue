@@ -10,7 +10,7 @@ useHead({
     { key: 'theme-color', name: 'theme-color', content: color }
   ],
   link: [
-    { rel: 'icon', href: '/assets/images/icon.jpg' }
+    { rel: 'icon', type: 'image/jpeg', href: '/assets/images/icon.jpg' }
   ],
   htmlAttrs: {
     lang: 'en'
@@ -18,27 +18,9 @@ useHead({
 })
 
 useSeoMeta({
-  titleTemplate: '%s - Portfolio',
+  titleTemplate: (title?: string) => title && !title.includes('Aghil Jose') ? `${title} · Aghil Jose` : (title || 'Aghil Jose'),
   twitterCard: 'summary_large_image'
 })
-
-const [{ data: navigation }, { data: files }] = await Promise.all([
-  useAsyncData('navigation', () => {
-    return Promise.all([
-      queryCollectionNavigation('blog')
-    ])
-  }, {
-    transform: data => data.flat()
-  }),
-  useLazyAsyncData('search', () => {
-    return Promise.all([
-      queryCollectionSearchSections('blog')
-    ])
-  }, {
-    server: false,
-    transform: data => data.flat()
-  })
-])
 </script>
 
 <template>
@@ -48,14 +30,5 @@ const [{ data: navigation }, { data: files }] = await Promise.all([
         <NuxtPage />
       </UMain>
     </NuxtLayout>
-
-    <ClientOnly>
-      <LazyUContentSearch
-        :files="files"
-        :navigation="navigation"
-        :links="navLinks"
-        :fuse="{ resultLimit: 42 }"
-      />
-    </ClientOnly>
   </UApp>
 </template>

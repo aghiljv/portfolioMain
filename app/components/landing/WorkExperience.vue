@@ -16,7 +16,7 @@ defineProps<{
     }"
   >
     <template #description>
-      <div class="flex flex-col gap-2">
+      <div class="flex flex-col gap-3 sm:gap-2">
         <Motion
           v-for="(experience, index) in page.experience.items"
           :key="index"
@@ -24,34 +24,29 @@ defineProps<{
           :while-in-view="{ opacity: 1, transform: 'translateY(0)' }"
           :transition="{ delay: 0.4 + 0.2 * index }"
           :in-view-options="{ once: true }"
-          class="text-muted flex items-center text-nowrap gap-2"
+          class="text-muted flex flex-col sm:flex-row sm:items-center sm:text-nowrap gap-1 sm:gap-2 text-left"
         >
-          <p class="text-sm">
+          <p class="text-sm shrink-0 whitespace-nowrap">
             {{ experience.date }}
           </p>
-          <USeparator />
+          <USeparator class="hidden sm:flex flex-1 min-w-2" />
           <ULink
-            class="flex items-center gap-1"
+            class="flex items-center gap-1 shrink-0 whitespace-nowrap"
             :to="experience.company.url"
             target="_blank"
           >
             <span class="text-sm">
               {{ experience.position }}
             </span>
-            <div
-              class="inline-flex items-center gap-1"
+            <span
+              class="font-medium"
               :style="{ color: experience.company.color }"
             >
-              <span class="font-medium">{{ experience.company.name }}</span>
-              <UIcon :name="experience.company.logo" />
-            </div>
+              {{ experience.company.name }}
+            </span>
           </ULink>
         </Motion>
       </div>
     </template>
   </UPageSection>
 </template>
-
-<style scoped>
-
-</style>

@@ -1,61 +1,41 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
 
-defineProps<{
+const props = defineProps<{
   error: NuxtError
 }>()
 
 useHead({
+  link: [
+    { rel: 'icon', type: 'image/jpeg', href: '/assets/images/icon.jpg' }
+  ],
   htmlAttrs: {
     lang: 'en'
   }
 })
 
-useSeoMeta({
-  title: 'Page not found',
-  description: 'We are sorry but this page could not be found.'
-})
+const isNotFound = computed(() => props.error?.statusCode === 404)
 
-const [{ data: navigation }, { data: files }] = await Promise.all([
-  useAsyncData('navigation', () => {
-    return Promise.all([
-      queryCollectionNavigation('blog')
-    ])
-  }, {
-    transform: data => data.flat()
-  }),
-  useLazyAsyncData('search', () => {
-    return Promise.all([
-      queryCollectionSearchSections('blog')
-    ])
-  }, {
-    server: false,
-    transform: data => data.flat()
-  })
-])
+useSeoMeta({
+  title: () => isNotFound.value ? 'Page not found' : `Error ${props.error?.statusCode || ''}`.trim(),
+  description: () => isNotFound.value
+    ? 'We are sorry but this page could not be found.'
+    : props.error?.statusMessage || 'An unexpected error occurred.'
+})
 </script>
 
 <template>
   <UApp>
-    <AppHeader :links="navLinks" />
+    <UContainer class="sm:border-x border-default pt-10">
+      <AppHeader :links="navLinks" />
 
-    <UMain>
-      <UContainer>
+      <UMain>
         <UPage>
           <UError :error="error" />
         </UPage>
-      </UContainer>
-    </UMain>
+      </UMain>
 
-    <AppFooter />
-
-    <ClientOnly>
-      <LazyUContentSearch
-        :files="files"
-        :navigation="navigation"
-        :links="navLinks"
-        :fuse="{ resultLimit: 42 }"
-      />
-    </ClientOnly>
+      <AppFooter />
+    </UContainer>
   </UApp>
 </template>

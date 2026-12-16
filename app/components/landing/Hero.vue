@@ -33,11 +33,12 @@ defineProps<{
           delay: 0.1
         }"
       >
-        <img
-          :src="global.picture?.dark"
+        <UColorModeImage
+          :light="global.picture?.light"
+          :dark="global.picture?.dark"
           :alt="global.picture?.alt"
-          class="size-18 ring ring-default ring-offset-3 ring-offset-bg rounded-full"
-        >
+          class="size-18 object-cover ring ring-default ring-offset-3 ring-offset-bg rounded-full"
+        />
       </Motion>
     </template>
 
@@ -100,16 +101,22 @@ defineProps<{
           delay: 0.5
         }"
       >
-        <div v-if="page.hero.links" class="flex items-center gap-2">
-          <UButton v-bind="page.hero.links[0]" target="_blank"/>
+        <div v-if="page.hero.links?.length" class="flex items-center gap-2">
+          <UButton
+            v-if="page.hero.links[0]"
+            v-bind="page.hero.links[0]"
+            target="_blank"
+            rel="noopener noreferrer"
+          />
           <UButton
             :color="global.available ? 'success' : 'error'"
             variant="ghost"
             class="gap-2"
-            :to="global.available ? global.meetingLink : ''"
-            target="_blank"
-            rel="noopener noreferrer"
-            :label="global.available ? 'Open for new jobs' : 'Not for new jobs'"
+            :to="global.available ? global.meetingLink : undefined"
+            :target="global.available ? '_blank' : undefined"
+            :rel="global.available ? 'noopener noreferrer' : undefined"
+            :disabled="!global.available"
+            :label="global.available ? 'Open for new jobs' : 'Not available for new roles'"
           >
             <template #leading>
               <span class="relative flex size-2">

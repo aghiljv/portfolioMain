@@ -44,26 +44,17 @@ jobs:
       - name: Typecheck
         run: pnpm run typecheck
 
-      - name: Generate Nuxt static site
-        run: pnpm exec nuxi generate
+      - name: Generate static site
+        run: pnpm exec nuxt generate
 
-      - name: Copy public assets to static output
+      - name: Verify static output
         run: |
-          test -d public/assets
-          mkdir -p .output/public
-          cp -a public/. .output/public/
-
-      - name: Copy Nuxt client assets to public output
-        run: |
-          client_assets=$(find . -type d -path '*/.nuxt/dist/client' -print -quit)
-          test -n "$client_assets"
-          mkdir -p .output/public
-          cp -R "$client_assets"/. .output/public/
-
-      - name: Verify generated CSS assets
-        run: |
-          find .output/public -type f -name '*.css' -print
-          test -n "$(find .output/public -type f -name '*.css' -print -quit)"
+          test -f .output/public/index.html
+          test -f .output/public/.nojekyll
+          test -f .output/public/CNAME
+          test -d .output/public/assets
+          test -n "$(find .output/public/_nuxt -maxdepth 1 -type f -name '*.css' -print -quit)"
+          test -n "$(find .output/public/_nuxt/builds/meta -type f -name '*.json' -print -quit)"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

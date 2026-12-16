@@ -8,24 +8,33 @@ const switchTheme = () => {
 }
 
 const startViewTransition = (event: MouseEvent) => {
-  if (!document.startViewTransition) {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!document.startViewTransition || prefersReducedMotion) {
     switchTheme()
     return
   }
 
-  const x = event.clientX
-  const y = event.clientY
+  let x = event.clientX
+  let y = event.clientY
+
+  // Keyboard activation (Enter/Space) fires click with (0, 0); fall back to button center
+  if (x === 0 && y === 0 && event.currentTarget instanceof HTMLElement) {
+    const rect = event.currentTarget.getBoundingClientRect()
+    x = rect.left + rect.width / 2
+    y = rect.top + rect.height / 2
+  }
+
   const endRadius = Math.hypot(
     Math.max(x, window.innerWidth - x),
     Math.max(y, window.innerHeight - y)
   )
 
-  const transition = document.startViewTransition(() => {
+  const transition = document.startViewTransition(async () => {
     switchTheme()
+    await nextTick()
   })
 
   transition.ready.then(() => {
-    const duration = 600
     document.documentElement.animate(
       {
         clipPath: [
@@ -34,11 +43,13 @@ const startViewTransition = (event: MouseEvent) => {
         ]
       },
       {
-        duration: duration,
+        duration: 600,
         easing: 'cubic-bezier(.76,.32,.29,.99)',
         pseudoElement: '::view-transition-new(root)'
       }
     )
+  }).catch(() => {
+    // Ignore aborted or skipped view transitions
   })
 }
 </script>

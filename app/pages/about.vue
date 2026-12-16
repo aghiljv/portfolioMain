@@ -17,7 +17,7 @@ useSeoMeta({
   ogTitle: page.value?.seo.title || page.value?.title,
   description: page.value?.seo.description || page.value?.description,
   ogDescription: page.value?.seo.description || page.value?.description,
-  ogImage: '/assets/images/seo/homePageSEO.png'
+  ogImage: 'https://aghiljose.com/assets/images/seo/homePageSEO.png'
 })
 </script>
 
@@ -34,11 +34,12 @@ useSeoMeta({
         links: 'justify-start'
       }"
     >
-<img
-          :src="global.picture?.dark"
-          :alt="global.picture?.alt"
-          class="sm:rotate-4 size-36 rounded-lg ring ring-default ring-offset-3 ring-offset-bg"
-        >
+      <UColorModeImage
+        :light="global.picture?.light"
+        :dark="global.picture?.dark"
+        :alt="global.picture?.alt"
+        class="sm:rotate-4 size-36 object-cover rounded-lg ring ring-default ring-offset-3 ring-offset-bg"
+      />
     </UPageHero>
     <UPageSection
       :ui="{
@@ -49,7 +50,10 @@ useSeoMeta({
         :value="page.content"
         unwrap="p"
       />
-      <div class="flex flex-row justify-center items-center py-10 -space-x-8">
+      <div
+        v-if="page.images?.length"
+        class="flex flex-row justify-center items-center py-10 -space-x-8"
+      >
         <PolaroidItem
           v-for="(image, index) in page.images"
           :key="index"

@@ -25,12 +25,10 @@ useSeoMeta({
   ogTitle: page.value?.seo.title || page.value?.title,
   description: page.value?.seo.description || page.value?.description,
   ogDescription: page.value?.seo.description || page.value?.description,
-  ogImage: '/assets/images/seo/homePageSEO.png'
+  ogImage: 'https://aghiljose.com/assets/images/seo/homePageSEO.png'
 })
 
-const requestUrl = useRequestURL()
-
-// Helper function to reliably resolve image paths across SSR/SSG
+// Resolve image paths cleanly as root-relative or external URLs across SSR/SSG
 const getPostImageSrc = (image?: string | { src?: string }) => {
   if (!image) return ''
   const rawSrc = typeof image === 'string' ? image : image.src || ''
@@ -38,8 +36,16 @@ const getPostImageSrc = (image?: string | { src?: string }) => {
   if (rawSrc.startsWith('http://') || rawSrc.startsWith('https://')) {
     return rawSrc
   }
-  const cleanSrc = rawSrc.startsWith('/') ? rawSrc : `/${rawSrc}`
-  return `${requestUrl.origin}${cleanSrc}`
+  return rawSrc.startsWith('/') ? rawSrc : `/${rawSrc}`
+}
+
+const formatDate = (date: string | Date) => {
+  return new Date(date).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC'
+  })
 }
 </script>
 
@@ -94,10 +100,10 @@ const getPostImageSrc = (image?: string | { src?: string }) => {
             <div class="flex flex-col justify-center space-y-2">
               <time
                 v-if="post.date"
-                :datetime="post.date"
+                :datetime="String(post.date)"
                 class="text-xs font-medium"
               >
-                {{ new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) }}
+                {{ formatDate(post.date) }}
               </time>
 
               <h2 class="text-xl md:text-2xl font-bold tracking-tight transition-colors">

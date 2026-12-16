@@ -2,10 +2,8 @@
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
-    '@nuxt/image',
     '@nuxt/ui',
     '@nuxt/content',
-    '@vueuse/nuxt',
     'nuxt-og-image',
     'motion-v/nuxt'
   ],
@@ -15,6 +13,11 @@ export default defineNuxtConfig({
   },
 
   css: ['~/assets/css/main.css'],
+
+  site: {
+    url: 'https://aghiljose.com',
+    name: 'Aghil Jose'
+  },
 
   content: {
     experimental: {
@@ -39,6 +42,25 @@ export default defineNuxtConfig({
         commaDangle: 'never',
         braceStyle: '1tbs'
       }
+    }
+  },
+
+  icon: {
+    clientBundle: {
+      scan: true,
+      icons: [
+        'lucide:home',
+        'lucide:folder',
+        'lucide:file-text',
+        'lucide:user',
+        'lucide:sun',
+        'lucide:moon',
+        'lucide:check-circle',
+        'lucide:circle-alert',
+        'simple-icons:medium',
+        'simple-icons:linkedin',
+        'simple-icons:github'
+      ]
     }
   },
 
