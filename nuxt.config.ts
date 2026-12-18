@@ -20,6 +20,13 @@ export default defineNuxtConfig({
   },
 
   content: {
+    build: {
+      markdown: {
+        rehypePlugins: {
+          'rehype-external-links': false
+        }
+      }
+    },
     experimental: {
       sqliteConnector: 'native'
     }

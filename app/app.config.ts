@@ -29,16 +29,19 @@ export default defineAppConfig({
       'icon': 'i-simple-icons-medium',
       'to': 'https://medium.com/@aghiljv',
       'target': '_blank',
+      'rel': 'noopener noreferrer',
       'aria-label': 'Medium'
     }, {
       'icon': 'i-simple-icons-linkedin',
       'to': 'https://www.linkedin.com/in/aghil-jose/',
       'target': '_blank',
+      'rel': 'noopener noreferrer',
       'aria-label': 'Linkedin'
     }, {
       'icon': 'i-simple-icons-github',
       'to': 'https://github.com/aghiljv',
       'target': '_blank',
+      'rel': 'noopener noreferrer',
       'aria-label': 'GitHub'
     }]
   }

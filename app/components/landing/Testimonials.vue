@@ -12,15 +12,9 @@ interface TestimonialAuthor {
   [key: string]: unknown
 }
 
-// Resolve string image paths or avatar objects into a clean root-relative or external URL
+// Resolve string image paths or avatar objects into a safe root-relative or external URL
 const getAvatarSrc = (avatar?: string | { src?: string }): string => {
-  if (!avatar) return ''
-  const rawSrc = typeof avatar === 'string' ? avatar : avatar.src || ''
-  if (!rawSrc) return ''
-  if (rawSrc.startsWith('http://') || rawSrc.startsWith('https://')) {
-    return rawSrc
-  }
-  return rawSrc.startsWith('/') ? rawSrc : `/${rawSrc}`
+  return resolveSafeMediaUrl(avatar)
 }
 
 const getAvatarAlt = (author?: TestimonialAuthor): string => {
