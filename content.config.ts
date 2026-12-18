@@ -70,7 +70,8 @@ export default defineContentConfig({
             company: z.object({
               name: z.string(),
               url: safeUrlSchema,
-              color: z.string()
+              color: z.string(),
+              darkColor: z.string().optional()
             })
           }))
         }),

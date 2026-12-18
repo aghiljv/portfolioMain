@@ -40,8 +40,11 @@ defineProps<{
               {{ experience.position }}
             </span>
             <span
-              class="font-medium"
-              :style="{ color: experience.company.color }"
+              class="font-medium text-(color:--company-color) dark:text-(color:--company-color-dark)"
+              :style="{
+                '--company-color': experience.company.color,
+                '--company-color-dark': experience.company.darkColor || experience.company.color
+              }"
             >
               {{ experience.company.name }}
             </span>

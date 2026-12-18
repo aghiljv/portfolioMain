@@ -21,25 +21,29 @@ experience:
       company:
         name: ECT
         url: "https://www.ect-telecoms.com/"
-        color: "#b5c428"
+        color: "#5e6800"
+        darkColor: "#b5c428"
     - position: "Software Innovation Engineer at"
       date: "2022 - 2023"
       company:
         name: JOYNEXT
         url: "https://www.joynext.com/"
-        color: "#00a29a"
+        color: "#007a74"
+        darkColor: "#00a29a"
     - position: "Software Engineer II at"
       date: "2021 - 2022"
       company:
         name: Nissan
         url: "https://www.nissan-global.com/"
-        color: "#007aff"
+        color: "#0062cc"
+        darkColor: "#4da3ff"
     - position: "Software Engineer I at"
       date: "2018 - 2021"
       company:
         name: Nissan
         url: "https://www.nissan-global.com/"
-        color: "#007aff"
+        color: "#0062cc"
+        darkColor: "#4da3ff"
 testimonials:
   - quote: "Aghil did a great job in his role at Nissan Digital hub innovation lab. He has a very impressive background and very productive person, is hardworking, a multi-skilled person with vast knowledge, in multiple programming languages, mathematical solution development, he always do a proactive approach to solve business problems, self motivated and intelligent team player. It’s a pleasure working with him."
     author:
