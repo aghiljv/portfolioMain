@@ -15,11 +15,11 @@ const { data: surround } = await useAsyncData(`${routePath.value}-surround`, () 
 )
 
 const resolveOgImage = (image?: string) => {
-  const path = image || '/assets/images/seo/homePageSEO.png'
-  if (path.startsWith('http://') || path.startsWith('https://')) {
-    return path
+  const safePath = resolveSafeMediaUrl(image) || '/assets/images/seo/homePageSEO.png'
+  if (/^https?:\/\//i.test(safePath)) {
+    return safePath
   }
-  return `https://aghiljose.com${path.startsWith('/') ? path : `/${path}`}`
+  return `https://aghiljose.com${safePath}`
 }
 
 useSeoMeta({
@@ -52,13 +52,7 @@ const components = {
       height: { type: [String, Number], default: undefined }
     },
     setup(props) {
-      const resolvedSrc = computed(() => {
-        if (!props.src) return ''
-        if (props.src.startsWith('http://') || props.src.startsWith('https://')) {
-          return props.src
-        }
-        return props.src.startsWith('/') ? props.src : `/${props.src}`
-      })
+      const resolvedSrc = computed(() => resolveSafeMediaUrl(props.src))
 
       return () => h('img', {
         src: resolvedSrc.value,

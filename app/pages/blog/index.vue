@@ -28,15 +28,9 @@ useSeoMeta({
   ogImage: 'https://aghiljose.com/assets/images/seo/homePageSEO.png'
 })
 
-// Resolve image paths cleanly as root-relative or external URLs across SSR/SSG
+// Resolve image paths safely as root-relative or external URLs across SSR/SSG
 const getPostImageSrc = (image?: string | { src?: string }) => {
-  if (!image) return ''
-  const rawSrc = typeof image === 'string' ? image : image.src || ''
-  if (!rawSrc) return ''
-  if (rawSrc.startsWith('http://') || rawSrc.startsWith('https://')) {
-    return rawSrc
-  }
-  return rawSrc.startsWith('/') ? rawSrc : `/${rawSrc}`
+  return resolveSafeMediaUrl(image)
 }
 
 const formatDate = (date: string | Date) => {

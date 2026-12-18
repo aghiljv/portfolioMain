@@ -6,6 +6,9 @@ const props = defineProps<{
 }>()
 
 useHead({
+  meta: [
+    { name: 'referrer', content: 'strict-origin-when-cross-origin' }
+  ],
   link: [
     { rel: 'icon', type: 'image/jpeg', href: '/assets/images/icon.jpg' }
   ],

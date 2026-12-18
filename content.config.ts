@@ -1,5 +1,23 @@
 import { defineCollection, defineContentConfig, z } from '@nuxt/content'
 
+const isSafeUrl = (val: string) => {
+  const trimmed = val.trim()
+  if (!trimmed || trimmed.startsWith('//')) return false
+  if (/^(https?:\/\/|mailto:)/i.test(trimmed)) return true
+  return trimmed.startsWith('/')
+}
+
+const isSafeMediaSrc = (val: string) => {
+  const trimmed = val.trim()
+  if (!trimmed || trimmed.startsWith('//')) return false
+  if (/^[a-z][a-z\d+\-.]*:/i.test(trimmed)) {
+    return /^https?:\/\//i.test(trimmed)
+  }
+  return true
+}
+
+const safeUrlSchema = z.string().refine(isSafeUrl, 'Unsafe URL protocol or protocol-relative URL')
+
 const createBaseSchema = () => z.object({
   title: z.string(),
   description: z.string()
@@ -8,7 +26,7 @@ const createBaseSchema = () => z.object({
 const createButtonSchema = () => z.object({
   label: z.string(),
   icon: z.string().optional(),
-  to: z.string().optional(),
+  to: safeUrlSchema.optional(),
   color: z.enum(['primary', 'secondary', 'neutral', 'success', 'warning', 'error', 'info']).optional(),
   size: z.enum(['xs', 'sm', 'md', 'lg', 'xl']).optional(),
   variant: z.enum(['solid', 'outline', 'subtle', 'soft', 'ghost', 'link']).optional(),
@@ -16,7 +34,7 @@ const createButtonSchema = () => z.object({
 })
 
 const createImageSchema = () => z.object({
-  src: z.string().editor({ input: 'media' }),
+  src: z.string().editor({ input: 'media' }).refine(isSafeMediaSrc, 'Unsafe media URL'),
   alt: z.string()
 })
 
@@ -25,7 +43,7 @@ const createAuthorSchema = () => z.object({
   description: z.string().optional(),
   username: z.string().optional(),
   twitter: z.string().optional(),
-  to: z.string().optional(),
+  to: safeUrlSchema.optional(),
   avatar: createImageSchema().optional()
 })
 
@@ -51,7 +69,7 @@ export default defineContentConfig({
             position: z.string(),
             company: z.object({
               name: z.string(),
-              url: z.string(),
+              url: safeUrlSchema,
               color: z.string()
             })
           }))
@@ -78,8 +96,8 @@ export default defineContentConfig({
       schema: z.object({
         title: z.string().nonempty(),
         description: z.string().nonempty(),
-        image: z.string().nonempty().editor({ input: 'media' }),
-        url: z.string().optional(),
+        image: z.string().nonempty().editor({ input: 'media' }).refine(isSafeMediaSrc, 'Unsafe media URL'),
+        url: safeUrlSchema.optional(),
         tags: z.array(z.string()),
         date: z.string()
       })
@@ -90,7 +108,7 @@ export default defineContentConfig({
       schema: z.object({
         minRead: z.number(),
         date: z.date(),
-        image: z.string().nonempty().editor({ input: 'media' }),
+        image: z.string().nonempty().editor({ input: 'media' }).refine(isSafeMediaSrc, 'Unsafe media URL'),
         author: createAuthorSchema()
       })
     }),
