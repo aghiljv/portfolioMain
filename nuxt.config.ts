@@ -37,7 +37,8 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       routes: [
-        '/'
+        '/',
+        '/privacy-policy'
       ],
       crawlLinks: true
     }
