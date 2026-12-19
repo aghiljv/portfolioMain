@@ -4,9 +4,10 @@ import { inferBlogTags, minimarkToHtml, resolveAbsoluteUrl } from '../utils/appF
 const SITE_ORIGIN = 'https://aghiljose.com'
 
 export default defineEventHandler(async (event) => {
-  const [rawPosts, rawProjects] = await Promise.all([
+  const [rawPosts, rawProjects, indexDoc] = await Promise.all([
     queryCollection(event, 'blog').order('date', 'DESC').all(),
-    queryCollection(event, 'projects').all()
+    queryCollection(event, 'projects').all(),
+    queryCollection(event, 'index').first()
   ])
 
   const posts = rawPosts.map((post) => {
@@ -41,6 +42,15 @@ export default defineEventHandler(async (event) => {
     }))
     .sort((a, b) => b.date.localeCompare(a.date))
 
+  const experience = Array.isArray(indexDoc?.experience?.items)
+    ? indexDoc.experience.items.map(item => ({
+        position: item.position || '',
+        company: item.company?.name || '',
+        date: item.date || '',
+        url: item.company?.url ? resolveAbsoluteUrl(item.company.url, SITE_ORIGIN) : ''
+      }))
+    : []
+
   setHeader(event, 'Content-Type', 'application/json; charset=utf-8')
 
   return {
@@ -48,7 +58,7 @@ export default defineEventHandler(async (event) => {
     generatedAt: new Date().toISOString(),
     author: {
       name: 'Aghil Jose',
-      email: 'business@aghiljose.com',
+      email: 'career@aghiljose.com',
       bookingUrl: 'https://cal.com/aghiljosecareer/15min',
       websiteUrl: SITE_ORIGIN,
       photographyUrl: 'https://photography.aghiljose.com',
@@ -57,6 +67,7 @@ export default defineEventHandler(async (event) => {
       linkedinUrl: 'https://www.linkedin.com/in/aghil-jose/',
       mediumUrl: 'https://medium.com/@aghiljv'
     },
+    experience,
     posts,
     projects
   }
