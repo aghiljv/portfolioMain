@@ -1,0 +1,63 @@
+import { queryCollection } from '@nuxt/content/server'
+import { inferBlogTags, minimarkToHtml, resolveAbsoluteUrl } from '../utils/appFeed'
+
+const SITE_ORIGIN = 'https://aghiljose.com'
+
+export default defineEventHandler(async (event) => {
+  const [rawPosts, rawProjects] = await Promise.all([
+    queryCollection(event, 'blog').order('date', 'DESC').all(),
+    queryCollection(event, 'projects').all()
+  ])
+
+  const posts = rawPosts.map((post) => {
+    const path = post.path || '/'
+    const slug = path.replace(/^\/blog\/?/, '').replace(/\/+$/, '')
+    const dateValue = post.date ? new Date(post.date).toISOString().slice(0, 10) : ''
+    const title = post.title || ''
+    const description = post.description || ''
+
+    return {
+      id: slug || path,
+      slug,
+      title,
+      description,
+      date: dateValue,
+      minRead: typeof post.minRead === 'number' && post.minRead > 0 ? post.minRead : 3,
+      image: resolveAbsoluteUrl(post.image, SITE_ORIGIN),
+      url: resolveAbsoluteUrl(path, SITE_ORIGIN),
+      tags: inferBlogTags(title, description),
+      html: minimarkToHtml(post.body, SITE_ORIGIN)
+    }
+  })
+
+  const projects = rawProjects
+    .map(project => ({
+      title: project.title,
+      description: project.description,
+      image: resolveAbsoluteUrl(project.image, SITE_ORIGIN),
+      url: project.url ? resolveAbsoluteUrl(project.url, SITE_ORIGIN) : null,
+      tags: Array.isArray(project.tags) ? project.tags : [],
+      date: project.date || ''
+    }))
+    .sort((a, b) => b.date.localeCompare(a.date))
+
+  setHeader(event, 'Content-Type', 'application/json; charset=utf-8')
+
+  return {
+    version: 1,
+    generatedAt: new Date().toISOString(),
+    author: {
+      name: 'Aghil Jose',
+      email: 'business@aghiljose.com',
+      bookingUrl: 'https://cal.com/aghiljosecareer/15min',
+      websiteUrl: SITE_ORIGIN,
+      photographyUrl: 'https://photography.aghiljose.com',
+      privacyPolicyUrl: 'https://photography.aghiljose.com/tech-blogger-privacy-policy/',
+      githubUrl: 'https://github.com/aghiljv',
+      linkedinUrl: 'https://www.linkedin.com/in/aghil-jose/',
+      mediumUrl: 'https://medium.com/@aghiljv'
+    },
+    posts,
+    projects
+  }
+})

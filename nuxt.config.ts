@@ -38,7 +38,8 @@ export default defineNuxtConfig({
     prerender: {
       routes: [
         '/',
-        '/privacy-policy'
+        '/privacy-policy',
+        '/app-feed.json'
       ],
       crawlLinks: true
     }
