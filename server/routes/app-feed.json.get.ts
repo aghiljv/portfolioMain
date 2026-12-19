@@ -48,7 +48,7 @@ export default defineEventHandler(async (event) => {
     generatedAt: new Date().toISOString(),
     author: {
       name: 'Aghil Jose',
-      email: 'business@aghiljose.com',
+      email: 'career@aghiljose.com',
       bookingUrl: 'https://cal.com/aghiljosecareer/15min',
       websiteUrl: SITE_ORIGIN,
       photographyUrl: 'https://photography.aghiljose.com',
