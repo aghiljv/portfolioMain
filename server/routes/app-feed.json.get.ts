@@ -60,6 +60,26 @@ export default defineEventHandler(async (event) => {
       name: 'Aghil Jose',
       email: 'career@aghiljose.com',
       bookingUrl: 'https://cal.com/aghiljosecareer/15min',
+      bookingOptions: [
+        {
+          minutes: 15,
+          label: '15 min',
+          subtitle: 'Quick intro & chat',
+          url: 'https://cal.com/aghiljosecareer/15min'
+        },
+        {
+          minutes: 30,
+          label: '30 min',
+          subtitle: 'Role discussion & technical chat',
+          url: 'https://cal.com/aghiljosecareer/30min'
+        },
+        {
+          minutes: 60,
+          label: '60 min',
+          subtitle: 'Deep dive, architecture or mentoring',
+          url: 'https://cal.com/aghiljosecareer/60min'
+        }
+      ],
       websiteUrl: SITE_ORIGIN,
       photographyUrl: 'https://photography.aghiljose.com',
       privacyPolicyUrl: 'https://photography.aghiljose.com/tech-blogger-privacy-policy/',
