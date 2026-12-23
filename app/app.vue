@@ -31,5 +31,9 @@ useSeoMeta({
         <NuxtPage />
       </UMain>
     </NuxtLayout>
+
+    <ClientOnly>
+      <BookingModal />
+    </ClientOnly>
   </UApp>
 </template>

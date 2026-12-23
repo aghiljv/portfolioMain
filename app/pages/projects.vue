@@ -15,6 +15,7 @@ const { data: projects } = await useAsyncData('projects', () => {
 })
 
 const { global } = useAppConfig()
+const { openBookingModal } = useBookingModal()
 
 const getProjectYear = (date: string | Date) => {
   if (typeof date === 'string' && /^\d{4}$/.test(date.trim())) {
@@ -47,9 +48,13 @@ useSeoMeta({
         <div v-if="page.links?.length" class="flex items-center gap-2">
           <UButton
             v-if="page.links[0]"
-            v-bind="page.links[0]"
-            target="_blank"
-            rel="noopener noreferrer"
+            type="button"
+            :label="page.links[0].label"
+            :color="page.links[0].color || 'neutral'"
+            :variant="page.links[0].variant"
+            :icon="page.links[0].icon"
+            :size="page.links[0].size"
+            @click="openBookingModal()"
           />
           <UButton
             v-if="page.links[1]"

@@ -2,6 +2,7 @@
 import type { IndexCollectionItem } from '@nuxt/content'
 
 const { footer, global } = useAppConfig()
+const { openBookingModal } = useBookingModal()
 
 defineProps<{
   page: IndexCollectionItem
@@ -109,14 +110,13 @@ defineProps<{
             rel="noopener noreferrer"
           />
           <UButton
+            type="button"
             :color="global.available ? 'success' : 'error'"
             variant="ghost"
             class="gap-2"
-            :to="global.available ? global.meetingLink : undefined"
-            :target="global.available ? '_blank' : undefined"
-            :rel="global.available ? 'noopener noreferrer' : undefined"
             :disabled="!global.available"
             :label="global.available ? 'Open for new jobs' : 'Not available for new roles'"
+            @click="global.available && openBookingModal()"
           >
             <template #leading>
               <span class="relative flex size-2">

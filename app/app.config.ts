@@ -6,6 +6,26 @@ export default defineAppConfig({
       alt: 'My profile picture'
     },
     meetingLink: 'https://cal.com/aghiljosecareer/15min',
+    bookingOptions: [
+      {
+        minutes: 15,
+        label: '15 min',
+        subtitle: 'Quick intro & chat',
+        url: 'https://cal.com/aghiljosecareer/15min'
+      },
+      {
+        minutes: 30,
+        label: '30 min',
+        subtitle: 'Role discussion & technical chat',
+        url: 'https://cal.com/aghiljosecareer/30min'
+      },
+      {
+        minutes: 60,
+        label: '60 min',
+        subtitle: 'Deep dive, architecture or mentoring',
+        url: 'https://cal.com/aghiljosecareer/60min'
+      }
+    ],
     email: 'career@aghiljose.com',
     available: true
   },
