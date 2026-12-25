@@ -133,6 +133,35 @@ const components = {
             :components="components"
           />
 
+          <aside
+            aria-label="Support a charity instead"
+            class="mt-4 rounded-lg border border-default bg-elevated/50 px-5 py-4 text-sm leading-relaxed text-muted"
+          >
+            <div class="flex items-start gap-3">
+              <UIcon
+                name="lucide:heart"
+                class="mt-0.5 size-4 shrink-0 text-primary"
+                aria-hidden="true"
+              />
+              <p>
+                My articles and apps are 100% free and ad-free. I have a good day job—if something here saved you hours, consider donating €5 to
+                <ULink
+                  to="https://www.msf.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-medium text-highlighted underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+                >Doctors Without Borders</ULink>,
+                <ULink
+                  to="https://www.givedirectly.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-medium text-highlighted underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+                >GiveDirectly</ULink>,
+                or a local food bank instead.
+              </p>
+            </div>
+          </aside>
+
           <div class="flex items-center justify-end gap-2 text-sm text-muted">
             <UButton
               size="sm"
