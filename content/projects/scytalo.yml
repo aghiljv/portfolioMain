@@ -1,0 +1,6 @@
+title: Scytalo
+description: Zero-server, accountless, end-to-end encrypted Android messenger built with Flutter and Tor v3 onion services. Features mutual QR authorization, local AES-256 SQLCipher vault storage, private groups, voice notes, and an adaptive tablet/foldable split layout.
+image: /assets/images/projects/scytalo.svg
+url: https://scytalo.aghiljose.com
+tags: ["Flutter", "Android", "Tor", "Cryptography", "Privacy"]
+date: "2026"

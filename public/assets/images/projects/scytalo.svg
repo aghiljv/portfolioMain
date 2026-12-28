@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0F14"/>
+      <stop offset="100%" stop-color="#141A22"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="340" cy="315" r="290" fill="url(#glow)"/>
+  <circle cx="980" cy="140" r="180" fill="url(#glow)" opacity="0.45"/>
+
+  <!-- Subtle grid accent -->
+  <g stroke="#232C38" stroke-width="1" opacity="0.55">
+    <path d="M0 157.5H1200M0 315H1200M0 472.5H1200"/>
+    <path d="M300 0V630M600 0V630M900 0V630"/>
+  </g>
+
+  <!-- Scytalo Hexagon + Mail + Lock Emblem -->
+  <g transform="translate(185, 160)">
+    <path d="M155 18L278 89V231L155 302L32 231V89L155 18Z" fill="#141A22" stroke="#818CF8" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="88" y="132" width="134" height="90" rx="14" stroke="#F1F5F9" stroke-width="10"/>
+    <path d="M94 140L155 185L216 140" stroke="#818CF8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="128" y="88" width="54" height="40" rx="9" fill="#818CF8"/>
+    <path d="M141 88V76C141 68.268 147.268 62 155 62C162.732 62 169 68.268 169 76V88" stroke="#F1F5F9" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Typography -->
+  <text x="550" y="288" fill="#F1F5F9" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="92" font-weight="700" letter-spacing="-2">Scytalo</text>
+  <text x="554" y="352" fill="#94A3B8" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="30" font-weight="500">Zero-Server &#xB7; Tor v3 E2EE &#xB7; Local Only</text>
+
+  <!-- Status pill -->
+  <g transform="translate(554, 388)">
+    <rect width="268" height="46" rx="23" fill="rgba(16,185,129,0.14)" stroke="#10B981" stroke-width="1.5"/>
+    <circle cx="28" cy="23" r="6" fill="#10B981"/>
+    <text x="48" y="29" fill="#10B981" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="600">Flutter &#xB7; Android &#xB7; Tor</text>
+  </g>
+</svg>
