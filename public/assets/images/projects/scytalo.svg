@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0F14" />
+      <stop offset="100%" stop-color="#141A22" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <circle cx="340" cy="315" r="290" fill="url(#glow)" />
+  <circle cx="980" cy="140" r="180" fill="url(#glow)" opacity="0.45" />
+
+  <!-- Subtle grid accent -->
+  <g stroke="#232C38" stroke-width="1" opacity="0.55">
+    <path d="M0 157.5H1200M0 315H1200M0 472.5H1200" />
+    <path d="M300 0V630M600 0V630M900 0V630" />
+  </g>
+
+  <!-- Canonical Scytalo 1C Primary App Icon -->
+  <g transform="translate(340, 315) scale(4.15) translate(-54, -54)">
+    <path
+      fill="#F8FAFC"
+      d="M54.0,22.0 L76.72,35.12 L68.06,40.12 L54.0,32.0 L34.95,43.0 L34.95,52.1 L38.5,54.15 L38.5,64.15 L26.29,57.1 L26.29,38.0 Z"
+    />
+    <path
+      d="M54.0,84.61 L33.68,72.88 L39.94,69.27 L54.0,77.39 L74.26,65.7 L74.26,55.2 L70.7,53.14 L70.7,45.92 L80.51,51.6 L80.51,69.31 Z"
+      stroke="#818CF8"
+      stroke-linejoin="miter"
+      stroke-miterlimit="6"
+      stroke-width="2.4"
+    />
+    <path
+      d="M49.5,46.6 L49.5,42.8 A4.5,4.5 0 0,1 58.5,42.8 L58.5,46.6"
+      stroke="#818CF8"
+      stroke-linecap="butt"
+      stroke-width="2.8"
+    />
+    <path
+      fill="#818CF8"
+      d="M46.8,46.2 L61.2,46.2 L62.5,47.5 L62.5,50.4 L45.5,50.4 L45.5,47.5 Z"
+    />
+    <path fill="#F8FAFC" d="M43.7,52.6 L64.3,52.6 L54.6,60.3 L53.4,60.3 Z" />
+    <path fill="#F8FAFC" d="M42.0,54.1 L50.2,60.5 L42.0,66.5 Z" />
+    <path fill="#F8FAFC" d="M66.0,54.1 L66.0,66.5 L57.8,60.5 Z" />
+    <path fill="#F8FAFC" d="M43.7,67.8 L51.6,61.7 L54.0,63.5 L56.4,61.7 L64.3,67.8 Z" />
+  </g>
+
+  <!-- Typography -->
+  <text x="550" y="288" fill="#F1F5F9" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="92" font-weight="700" letter-spacing="-2">Scytalo</text>
+  <text x="554" y="352" fill="#94A3B8" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="30" font-weight="500">Zero-Server &#xB7; Tor v3 E2EE &#xB7; Local Only</text>
+
+  <!-- Status pill -->
+  <g transform="translate(554, 388)">
+    <rect width="268" height="46" rx="23" fill="rgba(16,185,129,0.14)" stroke="#10B981" stroke-width="1.5" />
+    <circle cx="28" cy="23" r="6" fill="#10B981" />
+    <text x="48" y="29" fill="#10B981" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="600">Flutter &#xB7; Android &#xB7; Tor</text>
+  </g>
+</svg>
