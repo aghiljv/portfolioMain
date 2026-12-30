@@ -10,8 +10,19 @@ if (!page.value) {
   })
 }
 
-const { data: projects } = await useAsyncData('projects', () => {
-  return queryCollection('projects').order('date', 'DESC').all()
+const { data: projects } = await useAsyncData('projects', async () => {
+  const items = await queryCollection('projects').order('date', 'DESC').all()
+  return [...items].sort((a, b) => {
+    const orderDiff = (a.sortOrder ?? 0) - (b.sortOrder ?? 0)
+    if (orderDiff !== 0) {
+      return orderDiff
+    }
+    const dateDiff = b.date.localeCompare(a.date)
+    if (dateDiff !== 0) {
+      return dateDiff
+    }
+    return a.title.localeCompare(b.title)
+  })
 })
 
 const { global } = useAppConfig()
