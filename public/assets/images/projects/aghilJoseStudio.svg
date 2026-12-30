@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E0E11" />
+      <stop offset="100%" stop-color="#16161B" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D4A853" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#D4A853" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <circle cx="320" cy="315" r="290" fill="url(#glow)" />
+  <circle cx="980" cy="140" r="180" fill="url(#glow)" opacity="0.4" />
+
+  <!-- Subtle grid accent -->
+  <g stroke="#24222A" stroke-width="1" opacity="0.6">
+    <path d="M0 157.5H1200M0 315H1200M0 472.5H1200" />
+    <path d="M300 0V630M600 0V630M900 0V630" />
+  </g>
+
+  <!-- Studio Camera Aperture Emblem -->
+  <g transform="translate(180, 185)">
+    <rect width="260" height="260" rx="38" fill="#16161B" stroke="#D4A853" stroke-opacity="0.55" stroke-width="2" />
+    <!-- Outer lens ring -->
+    <circle cx="130" cy="130" r="76" stroke="#D4A853" stroke-width="4" />
+    <circle cx="130" cy="130" r="62" stroke="#F8FAFC" stroke-opacity="0.2" stroke-width="1.5" />
+    <!-- Geometric aperture blades -->
+    <g stroke="#D4A853" stroke-width="3.2" stroke-linecap="round">
+      <path d="M130 68L158 116" />
+      <path d="M184 99L156 147" />
+      <path d="M184 161L128 161" />
+      <path d="M130 192L102 144" />
+      <path d="M76 161L104 113" />
+      <path d="M76 99L132 99" />
+    </g>
+    <!-- Inner shutter core -->
+    <polygon points="130,104 152,117 152,143 130,156 108,143 108,117" fill="#D4A853" fill-opacity="0.18" stroke="#F8FAFC" stroke-width="2.5" stroke-linejoin="round" />
+    <!-- Corner viewfinder ticks -->
+    <g stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round" opacity="0.7">
+      <path d="M36 56V38H54" />
+      <path d="M224 56V38H206" />
+      <path d="M36 204V222H54" />
+      <path d="M224 204V222H206" />
+    </g>
+  </g>
+
+  <!-- Typography -->
+  <text x="500" y="286" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="72" font-weight="700" letter-spacing="-1.5">Aghil Jose Studio</text>
+  <text x="504" y="348" fill="#A5A29A" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="28" font-weight="500">Photography &#xB7; Videography &#xB7; EU Drone</text>
+
+  <!-- Status pill -->
+  <g transform="translate(504, 386)">
+    <rect width="318" height="46" rx="23" fill="rgba(212,168,83,0.14)" stroke="#D4A853" stroke-width="1.5" />
+    <circle cx="28" cy="23" r="6" fill="#D4A853" />
+    <text x="48" y="29" fill="#D4A853" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="600">Flutter &#xB7; Android &#xB7; Cal.com</text>
+  </g>
+</svg>

@@ -31,7 +31,18 @@ export default defineEventHandler(async (event) => {
     }
   })
 
-  const projects = rawProjects
+  const projects = [...rawProjects]
+    .sort((a, b) => {
+      const orderDiff = (a.sortOrder ?? 0) - (b.sortOrder ?? 0)
+      if (orderDiff !== 0) {
+        return orderDiff
+      }
+      const dateDiff = (b.date || '').localeCompare(a.date || '')
+      if (dateDiff !== 0) {
+        return dateDiff
+      }
+      return (a.title || '').localeCompare(b.title || '')
+    })
     .map(project => ({
       title: project.title,
       description: project.description,
@@ -40,7 +51,6 @@ export default defineEventHandler(async (event) => {
       tags: Array.isArray(project.tags) ? project.tags : [],
       date: project.date || ''
     }))
-    .sort((a, b) => b.date.localeCompare(a.date))
 
   const experience = Array.isArray(indexDoc?.experience?.items)
     ? indexDoc.experience.items.map(item => ({

@@ -100,7 +100,8 @@ export default defineContentConfig({
         image: z.string().nonempty().editor({ input: 'media' }).refine(isSafeMediaSrc, 'Unsafe media URL'),
         url: safeUrlSchema.optional(),
         tags: z.array(z.string()),
-        date: z.string()
+        date: z.string(),
+        sortOrder: z.number().optional()
       })
     }),
     blog: defineCollection({
