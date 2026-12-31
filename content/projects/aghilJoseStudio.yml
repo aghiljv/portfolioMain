@@ -4,7 +4,7 @@ description: Android companion app for Aghil Jose Studio built with Flutter. Sho
 summary:
   - Aghil Jose Studio is a Flutter Android companion app showcasing photography, videography, and EU A1/A3 certified drone services across Augsburg and Munich. It brings portfolio highlights, service offerings, and gear details together in a clean mobile experience.
   - The app includes an offline-first journal, a text-to-speech (TTS) article reader, a browsable gear catalog, and integrated Cal.com consultation booking for clients looking to plan a shoot.
-image: /assets/images/projects/aghilJoseStudio.svg
+image: /assets/images/projects/aghilJoseStudio.jpg
 technologies: ["Flutter", "Dart", "Android", "Offline-First Caching", "Text-to-Speech (TTS)", "Cal.com Integration"]
 tags: ["Flutter", "Android", "Dart", "Photography", "Videography"]
 websiteUrl: https://photography.aghiljose.com

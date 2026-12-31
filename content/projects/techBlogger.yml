@@ -4,7 +4,7 @@ description: Android companion app for aghiljose.com built with Flutter. Feature
 summary:
   - Tech Blogger is the Android companion app for aghiljose.com, built with Flutter to make 60+ technical articles more accessible on mobile through a lightweight, native reading experience beyond a basic webview.
   - It features an offline-cached native HTML reader, customizable themes, font scaling, bookmarks, text-to-speech (TTS) audio playback, and integrated Cal.com career call booking.
-image: /assets/images/projects/techBlogger.svg
+image: /assets/images/projects/techBlogger.jpg
 technologies: ["Flutter", "Dart", "Android", "Offline Caching", "Native HTML Reader", "Text-to-Speech (TTS)"]
 tags: ["Flutter", "Android", "Dart", "Offline Cache", "TTS"]
 date: "2021"

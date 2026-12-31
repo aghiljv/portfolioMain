@@ -50,11 +50,7 @@ const surround = computed<ContentSurroundLink[]>(() => {
 })
 
 const resolveOgImage = (image?: string) => {
-  const fallback = 'https://aghiljose.com/assets/images/seo/homePageSEO.png'
-  const safePath = resolveSafeMediaUrl(image)
-  if (!safePath || /\.svg(?:[?#]|$)/i.test(safePath)) {
-    return fallback
-  }
+  const safePath = resolveSafeMediaUrl(image) || '/assets/images/seo/homePageSEO.png'
   if (/^https?:\/\//i.test(safePath)) {
     return safePath
   }

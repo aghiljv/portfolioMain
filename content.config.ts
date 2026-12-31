@@ -16,6 +16,11 @@ const isSafeMediaSrc = (val: string) => {
   return true
 }
 
+const isJpgTitleImageSrc = (val: string) => {
+  if (!isSafeMediaSrc(val)) return false
+  return /\.jpg(?:[?#]|$)/i.test(val.trim())
+}
+
 const safeUrlSchema = z.string().refine(isSafeUrl, 'Unsafe URL protocol or protocol-relative URL')
 
 const createBaseSchema = () => z.object({
@@ -99,7 +104,7 @@ export default defineContentConfig({
         title: z.string().nonempty(),
         description: z.string().nonempty(),
         summary: z.array(z.string().nonempty()).min(1),
-        image: z.string().nonempty().editor({ input: 'media' }).refine(isSafeMediaSrc, 'Unsafe media URL'),
+        image: z.string().nonempty().editor({ input: 'media' }).refine(isJpgTitleImageSrc, 'Title image must be a valid .jpg URL'),
         technologies: z.array(z.string().nonempty()).min(1),
         tags: z.array(z.string()),
         githubRepos: z.array(z.object({
@@ -119,7 +124,7 @@ export default defineContentConfig({
       schema: z.object({
         minRead: z.number(),
         date: z.date(),
-        image: z.string().nonempty().editor({ input: 'media' }).refine(isSafeMediaSrc, 'Unsafe media URL'),
+        image: z.string().nonempty().editor({ input: 'media' }).refine(isJpgTitleImageSrc, 'Title image must be a valid .jpg URL'),
         author: createAuthorSchema()
       })
     }),
