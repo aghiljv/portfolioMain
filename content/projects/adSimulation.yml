@@ -1,5 +1,11 @@
+slug: ad-simulation
 title: AD Simulation
 description: A near photo-realistic environment that simulates real world road scenarios to test autonomous driving algorithms.
+summary:
+  - AD Simulation is a near photo-realistic simulation environment built in Unreal Engine to safely test autonomous driving algorithms under realistic road conditions without putting lives at risk on public roads.
+  - Using mathematical generation for randomized terrains and roads, the environment simulates moving traffic, pedestrians, day and night cycles, artificial lighting, mist, and rain, supported by custom 3D assets modeled in Blender and material textures created in Adobe Photoshop.
 image: /assets/images/projects/adSimulation.jpg
-tags: ["Writing", "Software Engineering", "Technology"]
-date: "2019"
+technologies: ["Unreal Engine", "C++", "Blender", "Adobe Photoshop"]
+tags: ["Unreal Engine", "C++", "Blender", "Simulation"]
+date: "2020"
+sortOrder: 1

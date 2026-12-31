@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { getProjectYear, sortProjects } from '../../../shared/utils/projects'
+
 const { data: page } = await useAsyncData('projects-page', () => {
   return queryCollection('pages').path('/projects').first()
 })
@@ -11,29 +13,12 @@ if (!page.value) {
 }
 
 const { data: projects } = await useAsyncData('projects', async () => {
-  const items = await queryCollection('projects').order('date', 'DESC').all()
-  return [...items].sort((a, b) => {
-    const orderDiff = (a.sortOrder ?? 0) - (b.sortOrder ?? 0)
-    if (orderDiff !== 0) {
-      return orderDiff
-    }
-    const dateDiff = b.date.localeCompare(a.date)
-    if (dateDiff !== 0) {
-      return dateDiff
-    }
-    return a.title.localeCompare(b.title)
-  })
+  const items = await queryCollection('projects').all()
+  return sortProjects(items)
 })
 
 const { global } = useAppConfig()
 const { openBookingModal } = useBookingModal()
-
-const getProjectYear = (date: string | Date) => {
-  if (typeof date === 'string' && /^\d{4}$/.test(date.trim())) {
-    return date.trim()
-  }
-  return new Date(date).getUTCFullYear()
-}
 
 useSeoMeta({
   title: page.value?.seo.title || page.value?.title,
@@ -82,13 +67,14 @@ useSeoMeta({
     >
       <Motion
         v-for="(project, index) in projects"
-        :key="project.title"
+        :key="project.slug"
         :initial="{ opacity: 0, transform: 'translateY(10px)' }"
         :while-in-view="{ opacity: 1, transform: 'translateY(0)' }"
-        :transition="{ delay: 0.2 * index }"
+        :transition="{ delay: Math.min(index * 0.08, 0.25) }"
         :in-view-options="{ once: true }"
       >
         <UPageCard
+          :to="`/projects/${project.slug}`"
           :title="project.title"
           :description="project.description"
           orientation="horizontal"
@@ -116,28 +102,24 @@ useSeoMeta({
                   size="sm"
                 />
               </div>
-              <ULink
-                v-if="project.url"
-                :to="project.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-sm text-primary flex items-center gap-1"
-              >
+              <span class="text-sm text-primary flex items-center gap-1">
                 View Project
                 <UIcon
                   name="i-lucide-arrow-right"
                   class="size-4 text-primary transition-all opacity-0 group-hover:translate-x-1 group-hover:opacity-100"
                 />
-              </ULink>
+              </span>
             </div>
           </template>
-          <img
-            :src="project.image"
-            :alt="project.title"
-            loading="lazy"
-            decoding="async"
-            class="object-cover w-full h-48 rounded-lg"
-          >
+          <div class="overflow-hidden rounded-lg">
+            <img
+              :src="resolveSafeMediaUrl(project.image)"
+              :alt="project.title"
+              loading="lazy"
+              decoding="async"
+              class="object-cover w-full h-48 transition-transform duration-300 group-hover:scale-105"
+            >
+          </div>
         </UPageCard>
       </Motion>
     </UPageSection>

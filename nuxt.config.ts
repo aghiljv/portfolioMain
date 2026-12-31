@@ -64,11 +64,16 @@ export default defineNuxtConfig({
         'lucide:user',
         'lucide:sun',
         'lucide:moon',
+        'lucide:chevron-left',
+        'lucide:arrow-right',
+        'lucide:globe',
+        'lucide:external-link',
         'lucide:check-circle',
         'lucide:circle-alert',
         'simple-icons:medium',
         'simple-icons:linkedin',
-        'simple-icons:github'
+        'simple-icons:github',
+        'simple-icons:googleplay'
       ]
     }
   },
