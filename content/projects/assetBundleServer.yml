@@ -1,5 +1,15 @@
+slug: asset-bundle-server
 title: Asset Bundle Server
 description: Built a Unity 3D asset streaming solution using Node.js and C# to improve content delivery and streamline the workflow for simulation and game-related assets.
-image: "/assets/images/projects/assetBundleServer.jpg"
+summary:
+  - Asset Bundle Server is a Unity 3D asset streaming solution created for a resource-intensive HoloLens 2 project, where bundling every heavy 3D asset inside the application would have hurt app size, performance, and user experience.
+  - Heavy resources are packaged as Unity AssetBundles and served on-demand from a lightweight custom Node.js server supporting uploads, updates, and fast downloads. The Unity C# client caches downloaded bundles locally on the device for near-zero latency while keeping the base application compact and reusable across Unity projects.
+image: /assets/images/projects/assetBundleServer.jpg
+technologies: ["Node.js", "Unity 3D", "C#", "Unity AssetBundles", "HoloLens 2"]
 tags: ["Unity 3D", "Node.js", "C#"]
+githubRepos:
+  - label: Asset Bundle Server (Node.js)
+    url: https://github.com/aghiljv/assetBundleServer
+  - label: Unity Client (UWPAssetBundle)
+    url: https://github.com/aghiljv/UWPAssetBundle
 date: "2019"

@@ -1,4 +1,5 @@
 import { queryCollection } from '@nuxt/content/server'
+import { sortProjects } from '../../shared/utils/projects'
 import { inferBlogTags, minimarkToHtml, resolveAbsoluteUrl } from '../utils/appFeed'
 
 const SITE_ORIGIN = 'https://aghiljose.com'
@@ -31,26 +32,34 @@ export default defineEventHandler(async (event) => {
     }
   })
 
-  const projects = [...rawProjects]
-    .sort((a, b) => {
-      const orderDiff = (a.sortOrder ?? 0) - (b.sortOrder ?? 0)
-      if (orderDiff !== 0) {
-        return orderDiff
+  const projects = sortProjects(rawProjects)
+    .map((project) => {
+      const websiteUrl = project.websiteUrl ? resolveAbsoluteUrl(project.websiteUrl, SITE_ORIGIN) : null
+      const legacyUrl = project.url ? resolveAbsoluteUrl(project.url, SITE_ORIGIN) : null
+      const playStoreUrl = project.playStoreUrl ? resolveAbsoluteUrl(project.playStoreUrl, SITE_ORIGIN) : null
+      const githubRepos = Array.isArray(project.githubRepos)
+        ? project.githubRepos.map(repo => ({
+            label: repo.label,
+            url: resolveAbsoluteUrl(repo.url, SITE_ORIGIN)
+          }))
+        : []
+
+      return {
+        slug: project.slug,
+        detailUrl: resolveAbsoluteUrl(`/projects/${project.slug}`, SITE_ORIGIN),
+        title: project.title,
+        description: project.description,
+        summary: Array.isArray(project.summary) ? project.summary : [],
+        image: resolveAbsoluteUrl(project.image, SITE_ORIGIN),
+        technologies: Array.isArray(project.technologies) ? project.technologies : [],
+        githubRepos,
+        websiteUrl,
+        playStoreUrl,
+        url: websiteUrl || legacyUrl,
+        tags: Array.isArray(project.tags) ? project.tags : [],
+        date: project.date || ''
       }
-      const dateDiff = (b.date || '').localeCompare(a.date || '')
-      if (dateDiff !== 0) {
-        return dateDiff
-      }
-      return (a.title || '').localeCompare(b.title || '')
     })
-    .map(project => ({
-      title: project.title,
-      description: project.description,
-      image: resolveAbsoluteUrl(project.image, SITE_ORIGIN),
-      url: project.url ? resolveAbsoluteUrl(project.url, SITE_ORIGIN) : null,
-      tags: Array.isArray(project.tags) ? project.tags : [],
-      date: project.date || ''
-    }))
 
   const experience = Array.isArray(indexDoc?.experience?.items)
     ? indexDoc.experience.items.map(item => ({

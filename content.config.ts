@@ -95,11 +95,20 @@ export default defineContentConfig({
       type: 'data',
       source: 'projects/*.yml',
       schema: z.object({
+        slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug must be lowercase kebab-case'),
         title: z.string().nonempty(),
         description: z.string().nonempty(),
+        summary: z.array(z.string().nonempty()).min(1),
         image: z.string().nonempty().editor({ input: 'media' }).refine(isSafeMediaSrc, 'Unsafe media URL'),
-        url: safeUrlSchema.optional(),
+        technologies: z.array(z.string().nonempty()).min(1),
         tags: z.array(z.string()),
+        githubRepos: z.array(z.object({
+          label: z.string().nonempty(),
+          url: safeUrlSchema
+        })).optional(),
+        websiteUrl: safeUrlSchema.optional(),
+        playStoreUrl: safeUrlSchema.optional(),
+        url: safeUrlSchema.optional(),
         date: z.string(),
         sortOrder: z.number().optional()
       })

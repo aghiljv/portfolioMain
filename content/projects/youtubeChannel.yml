@@ -1,5 +1,11 @@
+slug: youtube-channel
 title: YouTube Channel
 description: Produced and edited video content with tools like DaVinci Resolve and Audacity, combining storytelling, editing, and digital media skills with technical execution.
+summary:
+  - Created a weekly YouTube channel dedicated to software engineering topics, built to share technical knowledge in a more accessible visual format alongside written articles.
+  - Handled end-to-end video production, learning and applying videography, lighting, and audio recording fundamentals, with video editing in DaVinci Resolve and audio cleanup and mixing in Audacity.
 image: /assets/images/projects/youtubeChannel.jpg
+technologies: ["DaVinci Resolve", "Audacity", "Videography", "Audio Editing"]
 tags: ["Videography", "DaVinci Resolve", "Audio Editing"]
-date: "2026"
+date: "2020"
+sortOrder: 2
